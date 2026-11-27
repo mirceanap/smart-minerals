@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMART-MINERALS</title>
+<meta name="description" content="SMART-MINERALS – PN-IV-P7-7.1-CI-2025-0103. Analiza, identificarea și inventarierea zonelor cu potențial de exploatare a resurselor minerale utilizând tehnici și tehnologii non-distructive.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0b1622);--ink:light-dark(#14263a,#e6eef6);--mute:light-dark(#4a5d70,#a6b6c8);
+ --line:light-dark(#d9e2ec,#22344a);--tint:light-dark(#f3f7fb,#0f1d2c);
+ --pri:light-dark(#0f4c81,#7db3ef);--acc:light-dark(#1f8a4c,#52c98a);
+ --hero:light-dark(#0c3460,#0a2747);--band:light-dark(#08233f,#06131f);--bandink:#eaf1f8;
+ --map:#eef4f0;--ctr:#8fb98a;--water:#1f6fb8;--mapink:#14263a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+h2{font-size:30px;font-weight:700;margin-bottom:14px}
+h3{font-size:19px;font-weight:700}
+a{color:var(--pri)}
+h2{color:var(--pri)}
+.wrap{max-width:1140px;margin:0 auto}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-top:4px solid var(--pri);box-shadow:0 1px 0 var(--line)}
+.bar{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.brand{font:700 20px "Barlow Semi Condensed",sans-serif;letter-spacing:.02em;margin-right:auto;text-decoration:none;color:var(--pri)}
+.brand b{color:var(--acc);font-weight:700}
+nav.scroll{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;text-decoration:none;color:var(--mute);padding:10px 10px;font-weight:500;border-radius:6px}
+nav a:hover{color:var(--pri);background:var(--tint)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}
+.lang button{font:600 14px Barlow,sans-serif;border:0;background:none;color:var(--mute);padding:0 12px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--pri);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:860px){
+ .bar{flex-wrap:wrap;row-gap:4px;padding-bottom:4px}
+ nav.scroll{order:3;width:100%;margin:0 calc(-1*max(5vw,16px));padding:0 max(5vw,16px) 4px;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+ nav.scroll::-webkit-scrollbar{display:none}
+ nav a{padding:10px 12px;font-size:15px}
+ html{scroll-padding-top:110px}}
+@media(max-width:600px){
+ h1{font-size:27px;line-height:1.15}
+ h2{font-size:25px}
+ .lead{font-size:16.5px}
+ .facts div dd{white-space:normal}
+ .grid .card{padding:16px}
+ .hero .wrap{gap:24px}}
+.hero{background:var(--hero);color:#fff;background-image:radial-gradient(120% 90% at 100% 0%,rgba(31,138,76,.28),transparent 60%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,48px);align-items:center}
+.code{display:inline-block;font-weight:600;color:#8ee0b0;margin-bottom:12px}
+.lead{font-size:18px;color:#c9d8e8;max-width:56ch;margin:16px 0 0}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin:24px 0 0;padding:0}
+.facts div{border-top:1px solid rgba(255,255,255,.22);padding-top:8px}
+.facts dt{font-size:13px;color:#a9c0d8}.facts dd{margin:0;font-weight:600;white-space:nowrap}
+.sheet{--ink:var(--mapink);--acc:#1f8a4c;--mute:#4a5d70;border-radius:6px;padding:8px;background:#fff;color:var(--mapink);box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.sheet svg{display:block;width:100%;height:auto;border:1px solid var(--ink);background:var(--map)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+section:nth-of-type(even){background:var(--tint)}
+section,main{scroll-margin-top:72px}
+@media(max-width:860px){section,main{scroll-margin-top:110px}}
+.text>*{max-width:72ch}
+.text p{margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:18px 20px;box-shadow:0 1px 2px rgba(15,40,70,.06)}
+.card p{margin:6px 0 0;color:var(--mute)}
+.role{font-size:14px;color:var(--acc);font-weight:600;margin-top:2px}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+ol.steps li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;border-top:1px solid var(--line);padding-top:12px}
+.when{font:700 17px "Barlow Semi Condensed",sans-serif;color:var(--acc);white-space:nowrap}
+ol.steps p{margin:4px 0 0;color:var(--mute)}
+@media(max-width:520px){ol.steps li{grid-template-columns:minmax(0,1fr);gap:2px}}
+ul.res{margin:0;padding-left:20px}ul.res li{margin-bottom:8px}
+ul.docs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ul.docs li{background:var(--bg);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.soon{font-size:14px;color:var(--mute);white-space:nowrap}
+.status{display:inline-flex;align-items:center;gap:8px}.status::before{content:"";width:9px;height:9px;border-radius:50%;background:#52c98a}
+.note{font-size:14px;color:var(--mute);border-left:3px solid var(--line);padding-left:12px;margin-top:14px}
+footer{background:var(--band);color:var(--bandink)}
+footer a{color:#9cc8f5}
+footer p{margin:0 0 10px;max-width:80ch}
+footer .ack{font-style:italic;border-left:3px solid #52c98a;padding-left:14px}
+footer .small{font-size:14px;opacity:.8}
+[data-l]{display:none}
+html[lang=ro] [data-l=ro],html[lang=en] [data-l=en]{display:revert}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="bar">
+  <a class="brand" href="#acasa">SMART-<b>MINERALS</b></a>
+  <nav class="scroll" aria-label="Meniu">
+   <a href="#rezumat"><span data-l="ro">Rezumat</span><span data-l="en">Summary</span></a>
+   <a href="#etape"><span data-l="ro">Activități</span><span data-l="en">Activities</span></a>
+   <a href="#echipa"><span data-l="ro">Echipa</span><span data-l="en">Team</span></a>
+   <a href="#rezultate"><span data-l="ro">Rezultate</span><span data-l="en">Results</span></a>
+   <a href="#publicatii"><span data-l="ro">Publicații</span><span data-l="en">Publications</span></a>
+   <a href="#impact">Impact</a>
+   <a href="#documente"><span data-l="ro">Documente</span><span data-l="en">Documents</span></a>
+   <a href="#contact">Contact</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Limba / Language">
+   <button type="button" id="b-ro" aria-pressed="true">RO</button>
+   <button type="button" id="b-en" aria-pressed="false">EN</button>
+  </div>
+ </div>
+</header>
+
+<main id="acasa">
+<div class="band hero">
+ <div class="wrap">
+  <div>
+   <span class="code">PN-IV-P7-7.1-CI-2025-0103 · <span data-l="ro">Cec de inovare</span><span data-l="en">Innovation voucher</span></span>
+   <h1 data-l="ro">Analiza, identificarea și inventarierea zonelor cu potențial de exploatare a resurselor minerale utilizând tehnici și tehnologii non-distructive</h1>
+   <h1 data-l="en">Analysis, identification and inventory of areas with mineral resource exploitation potential using non-destructive techniques and technologies</h1>
+   <p class="lead" data-l="ro">Fotogrammetrie UAV, LiDAR, senzori multispectrali, teledetecție și GIS, integrate într-un flux de lucru pentru identificarea zonelor favorabile exploatării, fără intervenții directe asupra terenului.</p>
+   <p class="lead" data-l="en">UAV photogrammetry, LiDAR, multispectral sensors, remote sensing and GIS, combined into one workflow for locating areas suitable for extraction without direct intervention on the ground.</p>
+   <dl class="facts">
+    <div><dt data-l="ro">Contract</dt><dt data-l="en">Contract</dt><dd>37CI / 2026</dd></div>
+    <div><dt data-l="ro">Perioada</dt><dt data-l="en">Period</dt><dd>03.07.2026 – 31.12.2026</dd></div>
+    <div><dt data-l="ro">Valoare totală</dt><dt data-l="en">Total value</dt><dd>49.027,00 lei</dd></div>
+    <div><dt data-l="ro">Buget de stat</dt><dt data-l="en">State budget</dt><dd>44.124,30 lei</dd></div>
+    <div><dt>Status</dt><dd class="status"><span data-l="ro">În derulare</span><span data-l="en">Ongoing</span></dd></div>
+    <div><dt data-l="ro">Acronim</dt><dt data-l="en">Acronym</dt><dd>SMART-MINERALS</dd></div>
+   </dl>
+  </div>
+  <figure class="sheet" style="margin:0">
+   <svg viewBox="0 0 600 420" role="img" aria-label="Schiță: curbe de nivel, râu, trei areale studiate și traseul de zbor UAV">
+    <g fill="none" stroke="var(--ctr)" stroke-width="1.2" opacity=".85" id="ctr"></g>
+    <path d="M-10 330 C 90 300, 150 360, 250 330 S 420 260, 610 300" fill="none" stroke="var(--water)" stroke-width="5" stroke-linecap="round"/>
+    <g fill="var(--acc)" fill-opacity=".12" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 4">
+     <rect x="70" y="80" width="130" height="95" rx="4"/>
+     <rect x="260" y="150" width="120" height="110" rx="4"/>
+     <rect x="420" y="60" width="125" height="100" rx="4"/>
+    </g>
+    <path d="M80 92 H190 V112 H80 V132 H190 V152 H80 V170" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="2 4"/>
+    <g font-family="Barlow Semi Condensed, sans-serif" font-weight="700" font-size="15" fill="var(--ink)">
+     <text x="76" y="196">A1</text><text x="266" y="281">A2</text><text x="426" y="181">A3</text>
+    </g>
+    <g transform="translate(560 380)" fill="var(--ink)"><path d="M0 -26 L7 0 L0 -6 L-7 0Z"/><text y="16" text-anchor="middle" font-size="13" font-family="Barlow, sans-serif">N</text></g>
+   </svg>
+   <figcaption class="legend">
+    <span><i style="border-color:var(--ctr)"></i><span data-l="ro">curbe de nivel</span><span data-l="en">contour lines</span></span>
+    <span><i style="border-color:var(--acc);border-top-style:dashed"></i><span data-l="ro">areale studiate (min. 3)</span><span data-l="en">study areas (min. 3)</span></span>
+    <span><i style="border-color:var(--ink);border-top-style:dotted"></i><span data-l="ro">traseu zbor UAV</span><span data-l="en">UAV flight path</span></span>
+    <span data-l="ro">schemă ilustrativă</span><span data-l="en">illustrative sketch</span>
+   </figcaption>
+  </figure>
+ </div>
+</div>
+
+<section id="rezumat" class="band"><div class="wrap text">
+ <h2 data-l="ro">Rezumatul proiectului</h2><h2 data-l="en">Project summary</h2>
+ <div data-l="ro">
+  <p>Industria construcțiilor din România se confruntă cu o criză a resurselor minerale, amplificată de birocrație, de proceduri complexe și de distribuția neuniformă a resurselor față de marile șantiere. Proiectul SMART-MINERALS dezvoltă un serviciu CDI pentru identificarea, caracterizarea și inventarierea sistematică a zonelor cu potențial ridicat de exploatare a resurselor minerale.</p>
+  <p>Elementul inovativ nu constă în folosirea izolată a fotogrammetriei UAV, a LiDAR sau a senzorilor multispectrali, ci în integrarea și interpretarea lor corelată într-o platformă GIS adaptată industriei extractive, alături de hărți istorice digitalizate și date satelitare. Toate metodele sunt non-distructive.</p>
+  <p>Proiectul este realizat de <strong>TOPO GEO SURVEY &amp; GIS SRL</strong> (beneficiar) împreună cu <strong>Universitatea de Științe Agricole și Medicină Veterinară Cluj-Napoca</strong> (furnizor de servicii CDI).</p>
+ </div>
+ <div data-l="en">
+  <p>Romania's construction industry faces a shortage of mineral resources, made worse by red tape, complex procedures and the uneven spread of resources relative to large building sites. SMART-MINERALS develops an R&amp;D service for identifying, characterising and systematically inventorying areas with high potential for mineral resource extraction.</p>
+  <p>The innovation lies not in using UAV photogrammetry, LiDAR or multispectral sensors on their own, but in integrating and interpreting them together in a GIS platform tailored to the extractive industry, alongside digitised historical maps and satellite data. All methods are non-destructive.</p>
+  <p>The project is carried out by <strong>TOPO GEO SURVEY &amp; GIS SRL</strong> (beneficiary) together with the <strong>University of Agricultural Sciences and Veterinary Medicine Cluj-Napoca</strong> (R&amp;D service provider).</p>
+ </div>
+</div></section>
+
+<section id="etape" class="band"><div class="wrap">
+ <h2 data-l="ro">Obiective și activități</h2><h2 data-l="en">Objectives and activities</h2>
+ <ol class="steps" id="steps"></ol>
+</div></section>
+
+<section id="echipa" class="band"><div class="wrap">
+ <h2 data-l="ro">Echipa proiectului</h2><h2 data-l="en">Project team</h2>
+ <div class="grid">
+  <div class="card"><h3>Șef lucr. dr. ing. Mircea-Emil Nap</h3><div class="role"><span data-l="ro">Responsabil de proiect – furnizor</span><span data-l="en">Project leader – provider</span></div>
+   <p>USAMV Cluj-Napoca</p></div>
+  <div class="card"><h3>dr. ing. Elemer-Emanuel Șuba</h3><div class="role"><span data-l="ro">Responsabil de proiect – beneficiar</span><span data-l="en">Project leader – beneficiary</span></div>
+   <p>TOPO GEO SURVEY &amp; GIS SRL</p></div>
+  <div class="card"><h3>Prof. univ. dr. ing. Tudor Sălăgean</h3><div class="role"><span data-l="ro">Membru – furnizor</span><span data-l="en">Member – provider</span></div>
+   <p>USAMV Cluj-Napoca</p></div>
+ </div>
+</div></section>
+
+<section id="rezultate" class="band"><div class="wrap text">
+ <h2 data-l="ro">Rezultate</h2><h2 data-l="en">Results</h2>
+ <ul class="res" data-l="ro">
+  <li>Bază de date cu principalele hărți vechi, pregătită pentru integrare GIS.</li>
+  <li>Date brute UAV: fotograme, fotograme multispectrale și scanări LiDAR pe minimum trei areale studiate.</li>
+  <li>Modele digitale de elevație (DTM, DSM, DEM) și date satelitare corelate cu datele UAV.</li>
+  <li>Flux tehnologic fotogrammetric, satelitar și GIS pentru identificarea zonelor cu potențial ridicat de exploatare.</li>
+  <li>Hărți tematice (zone favorabile exploatării, acoperirea terenului, pante) și calcule de volume pe baza modelelor digitale.</li>
+  <li>Ghid de bune practici în identificarea și gestionarea durabilă a zonelor favorabile exploatării resurselor minerale.</li>
+ </ul>
+ <ul class="res" data-l="en">
+  <li>Database of the main historical maps, ready for GIS integration.</li>
+  <li>Raw UAV data: images, multispectral images and LiDAR scans over at least three study areas.</li>
+  <li>Digital elevation models (DTM, DSM, DEM) and satellite data correlated with the UAV data.</li>
+  <li>A photogrammetric, satellite and GIS workflow for identifying high-potential extraction areas.</li>
+  <li>Thematic maps (favourable areas, land cover, slopes) and volume calculations based on the elevation models.</li>
+  <li>Good-practice guide for identifying and sustainably managing areas suitable for mineral extraction.</li>
+ </ul>
+ <p class="note" data-l="ro">Rezultatele vor fi încărcate pe site pe măsură ce sunt realizate.</p>
+ <p class="note" data-l="en">Results will be uploaded to the site as they are completed.</p>
+</div></section>
+
+<section id="publicatii" class="band"><div class="wrap text">
+ <h2 data-l="ro">Publicații</h2><h2 data-l="en">Publications</h2>
+ <p data-l="ro">Lista publicațiilor rezultate din proiect va fi completată aici pe măsura apariției lor.</p>
+ <p data-l="en">Publications resulting from the project will be listed here as they appear.</p>
+</div></section>
+
+<section id="impact" class="band"><div class="wrap text">
+ <h2>Impact</h2>
+ <div data-l="ro">
+  <p><strong>Economic:</strong> o gamă extinsă de servicii pentru beneficiar, complementare celor de topografie, geodezie, GIS și cadastru, cu acces către operatorii din industria extractivă și o competitivitate mai mare pe piață.</p>
+  <p><strong>De mediu:</strong> metodele exclusiv non-distructive reduc intervențiile directe asupra terenului și sprijină gestionarea durabilă a resurselor minerale.</p>
+  <p><strong>Cognitiv și social:</strong> rezultatele structurate într-un sistem GIS interogabil pot sprijini decizii informate atât pentru operatori economici, cât și pentru instituțiile statului.</p>
+ </div>
+ <div data-l="en">
+  <p><strong>Economic:</strong> a wider range of services for the beneficiary, complementing its surveying, geodesy, GIS and cadastre work, opening access to extractive-industry clients and improving its competitiveness.</p>
+  <p><strong>Environmental:</strong> using only non-destructive methods reduces direct intervention on the ground and supports sustainable management of mineral resources.</p>
+  <p><strong>Scientific and social:</strong> results organised in a queryable GIS can support informed decisions by companies and public institutions alike.</p>
+ </div>
+</div></section>
+<section id="documente" class="band"><div class="wrap text">
+ <h2 data-l="ro">Documente și livrabile</h2><h2 data-l="en">Documents and deliverables</h2>
+ <ul class="docs" id="docs"></ul>
+ <p class="note" data-l="ro">Documentele vor fi încărcate pe măsură ce sunt realizate.</p>
+ <p class="note" data-l="en">Documents will be uploaded as they are completed.</p>
+</div></section>
+
+<section id="contact" class="band"><div class="wrap">
+ <h2>Contact</h2>
+ <div class="grid">
+  <div class="card"><h3>Șef lucr. dr. ing. Mircea-Emil Nap</h3><div class="role"><span data-l="ro">Responsabil de proiect – USAMV Cluj-Napoca</span><span data-l="en">Project leader – USAMV Cluj-Napoca</span></div>
+   <p><a href="mailto:mircea.nap@usamvcluj.ro">mircea.nap@usamvcluj.ro</a></p>
+   <p data-l="ro">Facultatea de Silvicultură și Cadastru, Calea Mănăștur 3–5, 400372 Cluj-Napoca</p><p data-l="en">Faculty of Forestry and Cadastre, Calea Mănăștur 3–5, 400372 Cluj-Napoca, Romania</p></div>
+  <div class="card"><h3>TOPO GEO SURVEY &amp; GIS SRL</h3><div class="role"><span data-l="ro">Beneficiar</span><span data-l="en">Beneficiary</span></div>
+   <p data-l="ro">Responsabil de proiect: dr. ing. Elemer-Emanuel Șuba</p><p data-l="en">Project leader: dr. ing. Elemer-Emanuel Șuba</p>
+   <p><a href="mailto:subaelemeremanuel@gmail.com">subaelemeremanuel@gmail.com</a></p>
+   <p data-l="ro">Băița, str. 73, nr. 107, jud. Maramureș, 437346</p><p data-l="en">Băița, 73rd Street, no. 107, Maramureș County, 437346, Romania</p></div>
+ </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+ <p class="ack">This work was supported by a grant of the Ministry of Education and Research, CCCDI - UEFISCDI, project number PN-IV-P7-7.1-CI-2025-0103, within PNCDI IV.</p>
+ <p data-l="ro">Programul 5.7 – Parteneriat pentru Inovare, Subprogramul 5.7.1 – Parteneriate pentru competitivitate. Autoritate contractantă: UEFISCDI.</p>
+ <p data-l="en">Programme 5.7 – Partnership for Innovation, Subprogramme 5.7.1 – Partnerships for competitiveness. Contracting authority: UEFISCDI.</p>
+ <p class="small">TOPO GEO SURVEY &amp; GIS SRL · USAMV Cluj-Napoca, Calea Mănăștur 3–5, 400372 Cluj-Napoca</p>
+</div></footer>
+
+<script>
+{
+ const steps=[
+  {w:"Luna 1",we:"Month 1",ro:"O1. Colectarea datelor",en:"O1. Data collection",
+   dro:"Obținerea și digitalizarea hărților vechi; preluarea imaginilor aeriene cu UAV echipat cu camere multispectrale, fotogrammetrice sau senzori LiDAR.",
+   den:"Obtaining and digitising historical maps; aerial imaging by UAV with multispectral and photogrammetric cameras or LiDAR sensors."},
+  {w:"Luna 2–4",we:"Months 2–4",ro:"O2. Prelucrarea datelor",en:"O2. Data processing",
+   dro:"Modele digitale ale terenului (DTM) și ale suprafeței (DSM) prin fotogrammetrie; corelarea datelor UAV cu date satelitare pentru analiza sedimentelor și a variației malurilor râurilor.",
+   den:"Digital terrain (DTM) and surface (DSM) models by photogrammetry; correlating UAV and satellite data to study sediments and changes in river banks."},
+  {w:"Luna 4–6",we:"Months 4–6",ro:"O3. Analiză GIS și modelare spațială",en:"O3. GIS analysis and spatial modelling",
+   dro:"Determinarea zonelor cu potențial ridicat de extracție prin algoritmi de analiză spațială; suprapunerea datelor curente peste hărțile istorice; evaluarea impactului asupra mediului.",
+   den:"Locating high-potential extraction areas with spatial analysis algorithms; overlaying current data on historical maps; environmental impact assessment."},
+  {w:"2027",we:"2027",ro:"Etapa 2. Raport de impact",en:"Stage 2. Impact report",
+   dro:"Raport privind valorificarea rezultatelor, la 12 luni după finalizarea proiectului.",
+   den:"Report on how the results have been used, 12 months after the project ends."}
+ ];
+ const docs=[
+  ["Raport științific – Etapa 1","Scientific report – Stage 1"],
+  ["Hartă – zone favorabile exploatării resurselor minerale","Map – areas suitable for mineral extraction"],
+  ["Hartă – acoperirea terenului (categorii de folosință)","Map – land cover (land use categories)"],
+  ["Hartă – harta pantelor","Map – slope map"],
+  ["Ghid de bune practici în identificarea și gestionarea durabilă a zonelor favorabile exploatării","Good-practice guide for identifying and sustainably managing areas suitable for extraction"]
+ ];
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ document.getElementById('steps').innerHTML=steps.map(s=>`<li><div class="when"><span data-l="ro">${esc(s.w)}</span><span data-l="en">${esc(s.we)}</span></div><div><h3><span data-l="ro">${esc(s.ro)}</span><span data-l="en">${esc(s.en)}</span></h3><p data-l="ro">${esc(s.dro)}</p><p data-l="en">${esc(s.den)}</p></div></li>`).join('');
+
+ document.getElementById('docs').innerHTML=docs.map(d=>`<li><span><span data-l="ro">${esc(d[0])}</span><span data-l="en">${esc(d[1])}</span></span><span class="soon">PDF · <span data-l="ro">în curând</span><span data-l="en">coming soon</span></span></li>`).join('');
+ const g=document.getElementById('ctr');let d='';
+ for(let i=0;i<9;i++){const r=i*24+20;
+  d+=`<path d="M${300-r*1.5} ${210} C ${300-r*1.4} ${150-r*.5}, ${300+r*1.1} ${120-r*.6}, ${300+r*1.6} ${200} S ${300-r*.6} ${300+r*.4}, ${300-r*1.5} ${210}Z"/>`;}
+ g.innerHTML=d;
+
+ const root=document.documentElement,bro=document.getElementById('b-ro'),ben=document.getElementById('b-en');
+ const set=l=>{root.lang=l;bro.setAttribute('aria-pressed',l==='ro');ben.setAttribute('aria-pressed',l==='en');try{localStorage.setItem('sm-lang',l)}catch(e){}};
+ bro.addEventListener('click',()=>set('ro'));ben.addEventListener('click',()=>set('en'));
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');if(!a)return;
+  const id=a.getAttribute('href').slice(1),t=id?document.getElementById(id):null;if(!t)return;
+  e.preventDefault();
+  const smooth=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  t.scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'});
+  try{history.replaceState(null,'','#'+id)}catch(err){}
+ });
+ try{const s=localStorage.getItem('sm-lang');if(s==='en'||s==='ro')set(s)}catch(e){}
+}
+</script>
+</body>
+</html>
